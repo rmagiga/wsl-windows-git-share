@@ -106,8 +106,8 @@ chmod 600 "$WSL_SSH_DIR/id_ed25519"
 chmod 644 "$WSL_SSH_DIR/id_ed25519.pub"
 [ -f "$WSL_SSH_DIR/config" ] && chmod 600 "$WSL_SSH_DIR/config"
 
-echo "==> GitHub接続テスト (ssh -T git@github.com)"
-ssh -T git@github.com || echo "※GitHubへの初回接続時は 'yes' を入力してください。"
+echo "==> GitHub接続テスト (ssh -T -o StrictHostKeyChecking=accept-new git@github.com)"
+ssh -T -o StrictHostKeyChecking=accept-new git@github.com || echo "※GitHubへの初回接続時は 'yes' を入力してください。"
 
 # === Gitのユーザー設定 ===
 # WindowsのGit設定を参照
