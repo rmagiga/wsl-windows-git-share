@@ -93,7 +93,6 @@ WSL_SSH_DIR="$HOME/.ssh"
 echo "==> WindowsからSSHキーをコピーします"
 mkdir -p "$WSL_SSH_DIR"
 cp -f "${WIN_SSH_DIR}/id_ed25519" "$WSL_SSH_DIR/"
-cp -f "${WIN_SSH_DIR}/id_ed25519.pub" "$WSL_SSH_DIR/"
 
 # SSH config も存在すればコピー
 if [ -f "${WIN_SSH_DIR}/config" ]; then
@@ -103,7 +102,6 @@ fi
 # パーミッションを修正
 chmod 700 "$WSL_SSH_DIR"
 chmod 600 "$WSL_SSH_DIR/id_ed25519"
-chmod 644 "$WSL_SSH_DIR/id_ed25519.pub"
 [ -f "$WSL_SSH_DIR/config" ] && chmod 600 "$WSL_SSH_DIR/config"
 
 echo "==> GitHub接続テスト (ssh -T git@github.com)"
